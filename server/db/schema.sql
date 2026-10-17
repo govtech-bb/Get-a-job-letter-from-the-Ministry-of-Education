@@ -3,13 +3,14 @@
 -- Two tables:
 --   employees       — the source-of-truth dataset (in production this would be
 --                     populated from the MoE service-records + SmartStream
---                     pipeline; here we seed it from data/employees.json).
+--                     pipeline; here we seed it from data/employees-2000.json).
 --   issued_letters  — an audit log of every letter generated, with the data
 --                     snapshot taken at the time it was issued, plus the HMAC
 --                     signature used in the verification URL.
 
 CREATE TABLE IF NOT EXISTS employees (
   email             TEXT PRIMARY KEY,
+  employee_id       TEXT,
   title             TEXT NOT NULL,
   first_name        TEXT NOT NULL,
   last_name         TEXT NOT NULL,
@@ -139,3 +140,6 @@ CREATE INDEX IF NOT EXISTS idx_verification_attempts_letter
   ON verification_attempts (letter_id, attempted_at DESC);
 CREATE INDEX IF NOT EXISTS idx_verification_attempts_source
   ON verification_attempts (source_hash, attempted_at DESC);
+
+-- Lookups on the request form are by employee ID, not email.
+CREATE INDEX IF NOT EXISTS idx_employees_employee_id ON employees (employee_id);

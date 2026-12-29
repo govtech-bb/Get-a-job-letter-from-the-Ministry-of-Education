@@ -91,7 +91,7 @@ export const feedback = `
 // Links and copy match alpha.gov.bb exactly, read from the live footer and
 // from apps/landing/src/routes/__root.tsx:
 //
-//     Home  Terms & Conditions  Careers
+//     Home  Terms & Conditions
 //     (c) <year> Government of Barbados
 //
 // Absolute URLs, since this service is not hosted on that domain.
@@ -108,7 +108,6 @@ export const footer = `
       <ul class="govbb-footer__list">
         <li class="govbb-footer__item"><a class="govbb-link govbb-footer__link" href="https://alpha.gov.bb/">Home</a></li>
         <li class="govbb-footer__item"><a class="govbb-link govbb-footer__link" href="https://alpha.gov.bb/terms-conditions">Terms &amp; Conditions</a></li>
-        <li class="govbb-footer__item"><a class="govbb-link govbb-footer__link" href="https://job-boards.greenhouse.io/govtechbarbados">Careers</a></li>
       </ul>
     </nav>
     <hr class="govbb-footer__divider" aria-hidden="true" />
